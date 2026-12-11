@@ -15,8 +15,6 @@ run: $(APP).go go.mod
 go.mod: $(APP).go
 	rm -f go.mod
 	go mod init $(APP)
-	go get github.com/jlaffaye/ftp
-	go get github.com/sabhiram/go-gitignore
 	go mod tidy
 	
 install: $(BIN)\$(APP).exe
