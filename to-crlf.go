@@ -15,8 +15,8 @@ func main() {
 	dryRun := flag.Bool("dry-run", false, "")
 	flag.CommandLine.SetOutput(os.Stdout)
 	flag.Usage = func() {
-		fmt.Println("Usage: ", os.Args[0], "[-dry-run] <target-directory>")
-		fmt.Println(" -dry-run: 実際のファイル書き換えを行わず、変換対象の情報のみ表示します")
+		fmt.Printf("Usage: %s [-dry-run] <target-directory>\n", os.Args[0])
+		fmt.Printf(" -dry-run: 実際のファイル書き換えを行わず、変換対象の情報のみ表示します\n")
 	}
 	flag.Parse()
 
@@ -37,7 +37,7 @@ func main() {
 	}
 
 	if *dryRun {
-		fmt.Println("=== DRY-RUN モード（ファイルは変更されません） ===")
+		fmt.Printf("=== DRY-RUN モード（ファイルは変更されません） ===\n")
 	}
 
 	var scannedCount, targetCount, convertedCount, errorCount int
@@ -114,7 +114,6 @@ func main() {
 		os.Exit(1)
 	}
 
-	fmt.Println("\n--- 完了サマリー ---")
 	fmt.Printf("スキャンしたファイル数: %d\n", scannedCount)
 	if *dryRun {
 		fmt.Printf("変換対象ファイル数:     %d\n", targetCount)
